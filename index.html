@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zunish Task</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f7f7f2;color:#102a1d}
+header{background:#0b6b3a;color:white;padding:18px}
+.logo{font-size:28px;font-weight:bold}.logo span{color:#ffcc00}
+.hero{padding:24px 18px;background:white}
+.hero h1{font-size:32px;margin:0 0 10px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+button{background:#ffcc00;border:0;padding:14px 20px;border-radius:25px;font-weight:bold;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+.card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 8px #ddd}
+.price{color:#0b6b3a;font-weight:bold}
+section{padding:18px}.box{background:white;padding:18px;border-radius:16px}
+.momo{background:#fff4bf;padding:14px;border-radius:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">Zunish<span>Task</span></div><p>Trusted help near you</p></header>
+<div class="hero">
+<h1>Book trusted help for everyday tasks</h1>
+<p>Cleaning, moving, repairs, delivery, errands and more in Bamenda.</p>
+<input id="search" placeholder="What do you need help with?">
+<button onclick="document.getElementById('book').scrollIntoView()">Book a Task</button>
+</div>
+<div class="grid" id="tasks"></div>
+<section id="book"><div class="box">
+<h2>Book a task</h2>
+<input id="name" placeholder="Your full name">
+<input id="phone" placeholder="Your phone / WhatsApp number">
+<select id="service"><option>Cleaning</option><option>Moving Help</option><option>Delivery</option><option>Repairs</option><option>Errands</option><option>Other</option></select>
+<input id="place" placeholder="Location in Bamenda">
+<textarea id="details" placeholder="Describe the task"></textarea>
+<div class="momo"><b>Pay with MTN MoMo</b><br>Send payment to: YOUR_MOMO_NUMBER<br>Then enter the transaction ID below.</div>
+<input id="tx" placeholder="MoMo transaction ID">
+<button onclick="book()">Send Booking</button>
+<p id="msg"></p>
+</div></section>
+<section><div class="box"><h2>Admin</h2><button onclick="showBookings()">View Bookings on This Phone</button><div id="admin"></div></div></section>
+<script>
+const tasks=[["Cleaning","From 5,000 FCFA"],["Moving Help","From 10,000 FCFA"],["Delivery","From 1,000 FCFA"],["Repairs","Get a quote"],["Errands","From 2,000 FCFA"],["Garden Work","From 5,000 FCFA"]];
+document.getElementById('tasks').innerHTML=tasks.map(t=>`<div class="card"><h3>${t[0]}</h3><p class="price">${t[1]}</p></div>`).join('');
+function book(){
+let b={name:name.value,phone:phone.value,service:service.value,place:place.value,details:details.value,tx:tx.value};
+let all=JSON.parse(localStorage.getItem('bookings')||'[]');all.push(b);
+localStorage.setItem('bookings',JSON.stringify(all));
+msg.textContent='Booking received. We will contact you to confirm your MoMo payment.';
+}
+function showBookings(){
+let all=JSON.parse(localStorage.getItem('bookings')||'[]');
+admin.innerHTML=all.length?all.map(b=>`<p><b>${b.service}</b> - ${b.name}<br>${b.phone} | ${b.place}<br>MoMo ID: ${b.tx}</p>`).join(''):'<p>No bookings yet.</p>';
+}
+</script>
+</body>
+</html>
